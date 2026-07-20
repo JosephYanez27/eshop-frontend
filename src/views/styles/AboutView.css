@@ -1,0 +1,61 @@
+.about > p {
+  max-width: 720px;
+  margin: 0 0 32px;
+}
+
+.about h2 {
+  margin: 32px 0 16px;
+  font-size: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.card p {
+  margin: 0;
+}

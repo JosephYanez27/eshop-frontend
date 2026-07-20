@@ -12,19 +12,19 @@ const routes = [
         meta: { title: 'Inicio', icon: 'material-symbols-light:home-outline' },
       },
       {
-        path: '',
+        path: 'catalogo',
         name: 'catalog',
         component: () => import('../views/CatalogView.vue'),
         meta: { title: 'Catalogo', icon: 'material-symbols-light:computer-outline' },
       },
       {
-        path: '',
+        path: 'contacto',
         name: 'contact',
         component: () => import('../views/ContactView.vue'),
         meta: { title: 'Contacto', icon: 'material-symbols-light:phone-in-talk' },
       },
       {
-        path: '',
+        path: 'acerca-de',
         name: 'about',
         component: () => import('../views/AboutView.vue'),
         meta: { title: 'Acerca de', icon: 'material-symbols-light:info' },

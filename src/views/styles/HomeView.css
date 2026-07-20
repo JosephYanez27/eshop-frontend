@@ -1,8 +1,62 @@
-.home h1 {
-  margin: 0 0 8px;
+.hero {
+  padding: 32px 0 40px;
+  max-width: 640px;
 }
 
-.home > p {
-  margin: 0 0 24px;
+.hero p {
+  margin: 0 0 20px;
+}
+
+.home h2 {
+  margin: 40px 0 16px;
+  font-size: 20px;
+}
+
+.home h2:first-of-type {
+  margin-top: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.card p {
+  margin: 0;
+}
+
+.btn-catalog {
+  background: transparent;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-catalog:hover {
+  background: var(--accent);
+  color: var(--surface);
+  transform: translateY(-2px);
+  transition: all 0.2s ease-in-out;
 }
 

@@ -1,0 +1,53 @@
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.profile h1 {
+  margin: 0;
+}
+
+.profile .role {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.intro {
+  max-width: 640px;
+  margin: 0 0 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--text);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+a.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.card p {
+  margin: 0;
+}

@@ -17,7 +17,6 @@
   font: 16px/145% var(--sans);
   color-scheme: light;
   color: var(--text);
-  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -32,6 +31,133 @@
 
 body {
   margin: 0;
+  position: relative;
+}
+
+/* Fondo animado global: capa fija detras del contenido, cubre todo el viewport */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  --c-0: hsla(278, 57%, 78%, 0.52);
+  --x-0: 10%;
+  --y-0: 50%;
+  --y-1: 50%;
+  --c-1: hsla(271, 98%, 53%, 0.57);
+  --x-1: 15%;
+
+  background-color: hsla(88, 0%, 100%, 1);
+  background-image: radial-gradient(circle at var(--x-0) var(--y-0), var(--c-0) var(--s-start-0), transparent var(--s-end-0)), radial-gradient(circle at var(--x-1) var(--y-1), var(--c-1) var(--s-start-1), transparent var(--s-end-1));
+  animation: ani-app-background 10s linear infinite alternate;
+  background-blend-mode: lighten, multiply;
+  will-change: transform, opacity;
+  contain: paint;
+}
+
+@keyframes ani-app-background {
+  0% {
+    --c-0: hsla(278, 57%, 78%, 0.52);
+    --x-0: 10%;
+    --y-0: 50%;
+    --s-start-0: 5.020080321285141%;
+    --s-end-0: 92.83310625926558%;
+    --y-1: 50%;
+    --s-start-1: 5.020080321285141%;
+    --s-end-1: 92.83310625926558%;
+    --c-1: hsla(271, 98%, 53%, 0.57);
+    --x-1: 15%;
+  }
+
+  33% {
+    --c-0: hsla(105, 0%, 39%, 1);
+    --x-0: 90%;
+    --y-0: 50%;
+    --s-start-0: 5.020080321285141%;
+    --s-end-0: 98.74982504480812%;
+    --y-1: 52%;
+    --s-start-1: 5.020080321285141%;
+    --s-end-1: 76.58276391699611%;
+    --c-1: hsla(297, 28%, 64%, 0.6);
+    --x-1: 84%;
+  }
+
+  66% {
+    --y-1: 22%;
+    --s-start-1: 5.020080321285141%;
+    --s-end-1: 84%;
+    --c-1: hsla(218, 78%, 76%, 0.59);
+    --x-1: 50%;
+  }
+
+  100% {
+    --y-1: 50%;
+    --s-start-1: 5.020080321285141%;
+    --s-end-1: 92.58895711630703%;
+    --c-1: hsla(336, 100%, 94%, 0.58);
+    --x-1: 15%;
+  }
+}
+
+@property --c-0 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: hsla(278, 57%, 78%, 0.52);
+}
+
+@property --x-0 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 10%;
+}
+
+@property --y-0 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --s-start-0 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 5.020080321285141%;
+}
+
+@property --s-end-0 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 92.83310625926558%;
+}
+
+@property --y-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --s-start-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 5.020080321285141%;
+}
+
+@property --s-end-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 92.83310625926558%;
+}
+
+@property --c-1 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: hsla(271, 98%, 53%, 0.57);
+}
+
+@property --x-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 15%;
 }
 
 h1,
@@ -41,23 +167,3 @@ h2 {
   color: var(--text-h);
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #ffffff;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-}
