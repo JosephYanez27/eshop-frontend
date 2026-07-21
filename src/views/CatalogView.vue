@@ -15,6 +15,8 @@ const { items: cartItems, addItem } = useCart()
 const { isOpen, mode, editingProduct, openEdit, close } = useProductModal()
 const { customerName } = useCustomerName()
 
+const PAGE_SIZE = 10
+
 const products = ref([])
 const catalogCategories = ref([])
 const loading = ref(true)
@@ -22,20 +24,35 @@ const error = ref(null)
 const deletingId = ref(null)
 const searchQuery = ref('')
 const activeCategory = ref(null)
+const viewMode = ref('all') // 'all' | 'search' | 'category'
+const pageNumber = ref(1)
+const hasNextPage = ref(false)
 
 const needsCustomerName = computed(
   () => role.value === 'employee' && customerName.value.trim() === ''
 )
 
-async function loadProducts() {
-  loading.value = true
-  error.value = null
-  activeCategory.value = null
-  searchQuery.value = ''
+async function loadCategories() {
   try {
     const { data } = await productsService.getAll()
-    products.value = data.products
-    catalogCategories.value = [...new Set(data.products.flatMap((p) => p.category ?? []))]
+    catalogCategories.value = [...new Set((data.products ?? []).flatMap((p) => p.category ?? []))]
+  } catch (err) {
+    // Los chips de categoria son un extra: si falla, simplemente no se muestran.
+  }
+}
+
+async function loadProducts(page = 1) {
+  loading.value = true
+  error.value = null
+  viewMode.value = 'all'
+  activeCategory.value = null
+  searchQuery.value = ''
+  pageNumber.value = page
+  try {
+    const { data } = await productsService.getPage({ pageNumber: page, pageSize: PAGE_SIZE })
+    const list = data.products ?? []
+    products.value = list
+    hasNextPage.value = list.length === PAGE_SIZE
   } catch (err) {
     error.value = 'No se pudo cargar el catalogo. Intenta de nuevo mas tarde.'
   } finally {
@@ -43,11 +60,22 @@ async function loadProducts() {
   }
 }
 
+function nextPage() {
+  if (!hasNextPage.value || loading.value) return
+  loadProducts(pageNumber.value + 1)
+}
+
+function prevPage() {
+  if (pageNumber.value <= 1 || loading.value) return
+  loadProducts(pageNumber.value - 1)
+}
+
 async function searchProducts() {
   const query = searchQuery.value.trim()
   if (!query) return
 
   activeCategory.value = null
+  viewMode.value = 'search'
   loading.value = true
   error.value = null
   try {
@@ -73,6 +101,7 @@ async function filterByCategory(category) {
   }
 
   activeCategory.value = category
+  viewMode.value = 'category'
   loading.value = true
   error.value = null
   try {
@@ -116,10 +145,14 @@ async function deleteProduct(product) {
 
 function onProductSaved() {
   close()
-  loadProducts()
+  loadProducts(1)
+  loadCategories()
 }
 
-onMounted(loadProducts)
+onMounted(() => {
+  loadProducts(1)
+  loadCategories()
+})
 </script>
 
 <template>
@@ -156,8 +189,8 @@ onMounted(loadProducts)
       <button
         type="button"
         class="filter"
-        :class="{ 'filter--active': activeCategory === null }"
-        @click="loadProducts"
+        :class="{ 'filter--active': viewMode === 'all' }"
+        @click="loadProducts(1)"
       >
         Todos
       </button>
@@ -195,6 +228,18 @@ onMounted(loadProducts)
         @edit-product="editProduct"
         @delete-product="deleteProduct"
       />
+    </div>
+
+    <div v-if="viewMode === 'all' && !loading && products.length > 0" class="pagination">
+      <button type="button" class="page-btn" :disabled="pageNumber <= 1" @click="prevPage">
+        <Icon icon="material-symbols-light:chevron-left" width="20" />
+        Anterior
+      </button>
+      <span class="page-indicator">Pagina {{ pageNumber }}</span>
+      <button type="button" class="page-btn" :disabled="!hasNextPage" @click="nextPage">
+        Siguiente
+        <Icon icon="material-symbols-light:chevron-right" width="20" />
+      </button>
     </div>
 
     <ProductFormModal

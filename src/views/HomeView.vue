@@ -1,5 +1,11 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { Icon } from '@iconify/vue'
+import ProductCard from '../components/ProductCard.vue'
+import { productsService } from '../services/api/products.service'
+import { useCart } from '../composables/useCart'
+import { useUserRole } from '../composables/useUserRole'
+import { useCustomerName } from '../composables/useCustomerName'
 import './styles/HomeView.css'
 
 const categories = [
@@ -15,6 +21,38 @@ const benefits = [
   { icon: 'material-symbols-light:support-agent-outline', title: 'Soporte tecnico', description: 'Te ayudamos antes y despues de tu compra.' },
   { icon: 'material-symbols-light:lock-outline', title: 'Pago seguro', description: 'Tus datos y transacciones siempre protegidos.' },
 ]
+
+const { role } = useUserRole()
+const { items: cartItems, addItem } = useCart()
+const { customerName } = useCustomerName()
+
+const featuredProducts = ref([])
+const loadingFeatured = ref(true)
+const featuredError = ref(null)
+
+function isInCart(productId) {
+  return cartItems.value.some((item) => item.productId === productId)
+}
+
+function addToCart(product) {
+  if (role.value !== 'employee' || customerName.value.trim() === '') return
+  addItem({ id: product.id, name: product.name, price: product.price })
+}
+
+async function loadFeaturedProducts() {
+  loadingFeatured.value = true
+  featuredError.value = null
+  try {
+    const { data } = await productsService.getPage({ pageNumber: 1, pageSize: 5 })
+    featuredProducts.value = data.products ?? []
+  } catch (err) {
+    featuredError.value = 'No se pudieron cargar los productos destacados.'
+  } finally {
+    loadingFeatured.value = false
+  }
+}
+
+onMounted(loadFeaturedProducts)
 </script>
 
 <template>
@@ -24,6 +62,29 @@ const benefits = [
       <p>En V-Net Shop encuentras laptops, smartphones, accesorios y componentes de las mejores marcas, con la mejor asesoria.</p>
       <RouterLink :to="{ name: 'catalog' }" class="btn-catalog">Ver catalogo</RouterLink>
     </div>
+
+    <h2>Productos destacados</h2>
+    <p v-if="loadingFeatured" class="state">Cargando productos...</p>
+    <p v-else-if="featuredError" class="state state--error">{{ featuredError }}</p>
+    <p v-else-if="featuredProducts.length === 0" class="state">Todavia no hay productos disponibles.</p>
+
+    <template v-else>
+      <div class="featured-products">
+        <ProductCard
+          v-for="product in featuredProducts"
+          :key="product.id"
+          :product="product"
+          :can-add-to-cart="role === 'employee'"
+          :cart-disabled="role === 'employee' && customerName.trim() === ''"
+          :added="isInCart(product.id)"
+          @add-to-cart="addToCart"
+        />
+      </div>
+
+      <div class="see-more">
+        <RouterLink :to="{ name: 'catalog' }" class="btn-catalog">Ver mas</RouterLink>
+      </div>
+    </template>
 
     <h2>Categorias destacadas</h2>
     <div class="cards">

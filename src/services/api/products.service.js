@@ -7,6 +7,9 @@ export const productsService = {
   getAll(params) {
     return catalogClient.get('', { params })
   },
+  getPage({ pageNumber = 1, pageSize = 10 } = {}) {
+    return catalogClient.get('/page', { params: { pageNumber, pageSize } })
+  },
   searchByName(name) {
     return catalogClient.get(`/search/${encodeURIComponent(name)}`)
   },
