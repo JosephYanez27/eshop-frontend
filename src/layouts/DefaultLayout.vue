@@ -58,8 +58,8 @@ const navItems = computed(() =>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <Icon icon="material-symbols-light:electric-bolt-outline" width="28" />
-        <span>V-Net Shop</span>
+        <Icon icon="material-symbols-light:hub-outline" width="28" />
+        <span>EShop</span>
       </div>
 
       <nav class="nav" :class="{ 'nav--open': mobileMenuOpen }">

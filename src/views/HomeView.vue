@@ -59,7 +59,7 @@ onMounted(loadFeaturedProducts)
   <section class="home">
     <div class="hero">
       <h1>Tecnologia que impulsa tu dia a dia</h1>
-      <p>En V-Net Shop encuentras laptops, smartphones, accesorios y componentes de las mejores marcas, con la mejor asesoria.</p>
+      <p>EShop encuentras laptops, smartphones, accesorios y componentes de las mejores marcas, con la mejor asesoria.</p>
       <RouterLink :to="{ name: 'catalog' }" class="btn-catalog">Ver catalogo</RouterLink>
     </div>
 

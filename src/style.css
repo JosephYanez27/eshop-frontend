@@ -1,24 +1,32 @@
 :root {
-  --text: #4d4d4d;
-  --text-h: #111111;
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --border: #e2e2e2;
-  --code-bg: #f2f2f2;
-  --accent: #9c00cf;
-  --accent-hover: #7d0aa8;
-  --accent-bg: rgba(156, 0, 207, 0.08);
-  --accent-border: rgba(156, 0, 207, 0.4);
+  --text: #374151;
+  --text-h: #111827;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+
+  --border: #d1d5db;
+  --code-bg: #f1f5f9;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-bg: rgba(37, 99, 235, 0.1);
+  --accent-border: rgba(37, 99, 235, 0.4);
 
   --sans: 'Poppins', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Poppins', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 16px/145% var(--sans);
+
   color-scheme: light;
+
   color: var(--text);
+
   font-synthesis: none;
+
   text-rendering: optimizeLegibility;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
