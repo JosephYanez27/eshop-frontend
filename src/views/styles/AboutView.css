@@ -1,4 +1,4 @@
-.about > p {
+.intro {
   max-width: 720px;
   margin: 0 0 32px;
 }
@@ -8,32 +8,108 @@
   font-size: 20px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 16px;
-  margin-bottom: 8px;
+.about > p {
+  max-width: 720px;
+  margin: 0 0 16px;
 }
 
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
   border: 1px solid var(--border);
   border-radius: 10px;
+  padding: 20px;
+  color: var(--text);
   background: var(--surface);
 }
 
-.stat-value {
-  font-size: 26px;
-  font-weight: 600;
+.service-card h3 {
+  margin: 12px 0 2px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.service-subtitle {
+  margin: 0 0 12px;
+  font-size: 13px;
   color: var(--accent);
 }
 
-.stat-label {
+.service-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-card li {
+  font-size: 13px;
+  line-height: 145%;
+}
+
+.highlight {
+  display: flex;
+  gap: 14px;
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.highlight h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.highlight p {
+  margin: 0;
   color: var(--text);
   font-size: 14px;
+}
+
+.infra-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.infra-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.6fr;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.infra-row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.infra-row--head {
+  font-weight: 600;
+  color: var(--text-h);
+  background: var(--code-bg);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text);
 }
 
 .cards {

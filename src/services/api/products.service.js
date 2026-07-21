@@ -7,6 +7,12 @@ export const productsService = {
   getAll(params) {
     return catalogClient.get('', { params })
   },
+  searchByName(name) {
+    return catalogClient.get(`/search/${encodeURIComponent(name)}`)
+  },
+  getByCategory(category) {
+    return catalogClient.get(`/category/${encodeURIComponent(category)}`)
+  },
   create(product) {
     return catalogClient.post('', product)
   },
